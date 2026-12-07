@@ -15,6 +15,15 @@ Lab 1 completed successfully.
   4. Тести надійності (зламаний заголовок і транзакційний ROLLBACK):
      `python tests/test_lab02_reliability.py`
 
+## Лабораторна робота №5 — Контроль якості даних (S02)
+
+- Версії: Python 3.15.2, PostgreSQL 17.12, psycopg 3.3.9, pytest
+- Контракт: contracts/cityflow_v1.json (cityflow_v1, правила Q01-Q10)
+- Експорт: python lab05/export_sources.py --student S02 --out runtime/source_01
+- Схема БД: python lab05/run_sql.py lab05/05_schema.sql
+- Тести: python -m pytest -q tests/lab05
+- Запуск перевірки: python -m pipeline quality --student S02 --input runtime/source_01 --reference-time 2026-09-08T08:00:00Z
+- Коди завершення: 0 (PASS/WARN), 1 (FAILED), 2 (BLOCKED)
 ## Лабораторна робота №4: Надійний прийом даних (Ingestion)
 
 Реалізовано модуль прийому даних (`src/lab04/student.py`) із ZIP-архівів (`PACKAGE_INFO.json`, `orders.csv`, `order_items.csv` з перевіркою розмірів та SHA-256) та курсорного REST API (`/api/v1/delivery-events` з повторними спробами для HTTP 429/500/502/503/504, підтримкою `Retry-After` та збереженням raw-відповідей до розбору JSON).
