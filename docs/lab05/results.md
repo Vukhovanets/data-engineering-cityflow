@@ -1,7 +1,7 @@
 # Лабораторна №5 — результати
 
 ПІБ / група / student_id: Вихованець Максим Вікторович / ФЕП-34 / S02  
-Гілка / commit / Pull Request: lab/05-data-quality / Vukhovanets/data-engineering-cityflow  
+Гілка / commit / Pull Request: lab/05-data-quality -> main / fd754b0 / PR #5 (Vukhovanets/data-engineering-cityflow)  
 Версії Python / PostgreSQL / залежностей: Python 3.15.2 / PostgreSQL 17.12 / psycopg 3.3.9, pytest  
 Каталог робочого експорту / contract_version / reference_time: runtime/source_01 / cityflow_v1 / 2026-09-08T08:00:00Z (та 2026-10-15T08:00:00Z для Q10)  
 Команди запуску (без паролів):
