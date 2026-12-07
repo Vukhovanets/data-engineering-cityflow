@@ -8,3 +8,4 @@ __pycache__/
 # Raw data
 data/raw/*
 !data/raw/README.md
+runtime/

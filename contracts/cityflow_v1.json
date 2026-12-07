@@ -1,0 +1,36 @@
+{
+  "contract_version": "cityflow_v1",
+  "allowed_currencies": ["UAH", "USD", "EUR"],
+  "allowed_order_statuses": [
+    "delivered",
+    "cancelled",
+    "refunded",
+    "partially_refunded",
+    "failed",
+    "in_progress"
+  ],
+  "allowed_event_types": [
+    "order_created",
+    "payment_confirmed",
+    "merchant_accepted",
+    "preparation_started",
+    "ready_for_pickup",
+    "courier_assigned",
+    "courier_picked_up",
+    "courier_arrived",
+    "delivered"
+  ],
+  "freshness_max_age_days": 10,
+  "rules": [
+    {"rule_id": "Q01", "entity": "manifest", "condition": "All 7 JSON files exist with matching SHA-256 checksums, row counts, and non-empty accepted keys", "severity": "BLOCK", "reason_code": "MANIFEST_INVALID"},
+    {"rule_id": "Q02", "entity": "all", "condition": "Mandatory identifiers are non-empty strings", "severity": "REJECT", "reason_code": "INVALID_IDENTIFIER"},
+    {"rule_id": "Q03", "entity": "all", "condition": "Timestamps have timezone offset or Z; monetary values are finite Decimals; quantity is integer > 0", "severity": "REJECT", "reason_code": "INVALID_TYPE_OR_FORMAT"},
+    {"rule_id": "Q04", "entity": "orders,order_items", "condition": "Currency in UAH/USD/EUR, amounts >= 0, order_status in allowed list", "severity": "REJECT", "reason_code": "DOMAIN_CONSTRAINT_FAILED"},
+    {"rule_id": "Q05", "entity": "all", "condition": "Exact duplicate business key and normalized business fields", "severity": "DUPLICATE", "reason_code": "DUPLICATE_RECORD"},
+    {"rule_id": "Q06", "entity": "all", "condition": "Conflicting business values for the same business key", "severity": "REJECT", "reason_code": "CONFLICTING_RECORD"},
+    {"rule_id": "Q07", "entity": "orders,order_items,events", "condition": "Foreign keys reference valid core entities or accepted orders", "severity": "REJECT", "reason_code": "PARENT_REJECTED"},
+    {"rule_id": "Q08", "entity": "events", "condition": "payload_version == 1, event_type in allowed list, mandatory delivery_id/occurred_at/available_at", "severity": "REJECT", "reason_code": "INVALID_EVENT"},
+    {"rule_id": "Q09", "entity": "orders", "condition": "abs(total_amount - (subtotal_amount + delivery_fee - discount_amount)) <= 0.01", "severity": "WARN", "reason_code": "ORDER_TOTAL_MISMATCH"},
+    {"rule_id": "Q10", "entity": "events", "condition": "reference_time - max(available_at) <= 10 days", "severity": "WARN", "reason_code": "STALE_DATA"}
+  ]
+}
